@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --primary-blue: #02428D;
+  --primary-blue-hover: #013470;
+  --accent-magenta: #BC2087;
+  --accent-magenta-hover: #9c156e;
+  --black: #0A1E3A;
+  --black-muted: #1E3A5F;
+  --bg: #F1F5FA;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+  --font-plus-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  font-family: var(--font-plus-jakarta);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--black);
+  font-family: var(--font-plus-jakarta);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading,
+.font-display,
+.font-grotesque {
+  font-family: var(--font-plus-jakarta) !important;
+}
+
+/* 300px margin container on 2xl desktop, scaling responsively on smaller screens */
+.site-container {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    margin-left: 4rem;
+    margin-right: 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-container {
+    margin-left: 120px;
+    margin-right: 120px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .site-container {
+    margin-left: 300px;
+    margin-right: 300px;
+  }
+}
+
+/* Horizontal Ticker Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 35s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* 30 Years Badge Float & Circular Rotating Animation */
+@keyframes badge-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spin-badge {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-badge-float {
+  animation: badge-float 3.5s ease-in-out infinite;
+}
+
+.animate-spin-badge {
+  animation: spin-badge 20s linear infinite;
+}
+
+/* Pause animations when hovering the badge group */
+.group:hover .animate-spin-badge,
+.group:hover .animate-badge-float {
+  animation-play-state: paused !important;
+}
+
+/* Vertical Notice Auto-Scroll Animation */
+@keyframes notice-vertical-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-notice-scroll {
+  animation: notice-vertical-scroll 32s linear infinite;
+}
+
+.animate-notice-scroll:hover,
+.notice-scroll-container:hover .animate-notice-scroll {
+  animation-play-state: paused !important;
+}
