@@ -10,39 +10,31 @@ const ACCENT_MAGENTA = "#BC2087";
 const slides = [
   {
     id: 1,
-    capsule: "ANNUAL GENERAL MEETING",
-    headline: "30th Annual General Meeting of UAP Foundation",
-    ctaText: "Explore More",
-    ctaLink: "#news",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=85",
-    alt: "30th Annual General Meeting of UAP Foundation",
+    capsule: "11TH CONVOCATION",
+    headline: "11th Convocation 2025",
+    image: "/uap-hero-convocation-2025.jpg",
+    alt: "11th Convocation 2025 of University of Asia Pacific",
   },
   {
     id: 2,
-    capsule: "PERMANENT CAMPUS",
-    headline: "Iconic 10-Storied City Campus at Green Road, Dhaka",
-    ctaText: "Campus Tour",
-    ctaLink: "#about",
-    image: "https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=85",
-    alt: "UAP Modern Architectural Building",
+    capsule: "MERIT & SCHOLARSHIP",
+    headline: "ICPC-Jamilur Reza Choudhury Scholarship Award Ceremony",
+    image: "/uap-hero-icpc-scholarship.jpg",
+    alt: "ICPC-Jamilur Reza Choudhury Scholarship Award Ceremony",
   },
   {
     id: 3,
-    capsule: "ADMISSIONS OPEN 2026",
-    headline: "Empowering Future Leaders Through Academic Excellence & Innovation",
-    ctaText: "Apply Online",
-    ctaLink: "#admissions",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600&q=85",
-    alt: "UAP Students & Faculty Collaboration",
+    capsule: "CAMPUS CULTURE",
+    headline: "Celebrating Bengali New Year at UAP",
+    image: "/uap-hero-bengali-new-year.jpg",
+    alt: "Celebrating Bengali New Year at UAP",
   },
   {
     id: 4,
-    capsule: "FINANCIAL ASSISTANCE",
-    headline: "Over ৳50 Crore in Merit Scholarships & Tuition Waivers Awarded",
-    ctaText: "View Scholarships",
-    ctaLink: "#admissions",
-    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&q=85",
-    alt: "UAP Academic Excellence & Convocation",
+    capsule: "GLOBAL CONFERENCE",
+    headline: "UAP, DU, and OTH Amberg-Weiden Jointly Host International Conference on Business and Technology",
+    image: "/uap-hero-international-conference.jpg",
+    alt: "UAP, DU, and OTH Amberg-Weiden Jointly Host International Conference on Business and Technology",
   },
 ];
 
@@ -57,8 +49,8 @@ const statCards = [
   },
   {
     iconType: "layers",
-    iconBg: "bg-[#FFF0E6]",
-    iconColor: "text-[#FF6B2C]",
+    iconBg: "bg-[#FCEEF7]",
+    iconColor: "text-[#BC2087]",
     stat: "20+",
     label: "Academic Programs",
   },
@@ -71,8 +63,8 @@ const statCards = [
   },
   {
     iconType: "globe",
-    iconBg: "bg-[#FFF0E6]",
-    iconColor: "text-[#FF6B2C]",
+    iconBg: "bg-[#FCEEF7]",
+    iconColor: "text-[#BC2087]",
     stat: "6-Year",
     label: "Washington Accord Accreditation",
   },
@@ -165,23 +157,9 @@ export default function Hero() {
               </div>
 
               {/* One Heading (acting as a caption for the image behind) */}
-              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight font-heading mb-4 drop-shadow-md">
+              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight font-heading drop-shadow-md">
                 {currentSlide.headline}
               </h1>
-
-              {/* Exactly ONE CTA button */}
-              <div>
-                <Link
-                  href={currentSlide.ctaLink}
-                  className="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-white px-6 py-2.5 rounded-full no-underline transition-all shadow-lg hover:brightness-110 active:scale-95"
-                  style={{ background: PRIMARY_BLUE }}
-                >
-                  <span>{currentSlide.ctaText}</span>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </Link>
-              </div>
             </div>
 
             {/* BOTTOM-RIGHT NAVIGATION ARROWS */}

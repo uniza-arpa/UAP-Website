@@ -1,67 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const PRIMARY_BLUE = "#02428D";
 const ACCENT_MAGENTA = "#BC2087";
 
-const navItems = [
+interface NavChild {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: NavChild[];
+}
+
+const navItems: NavItem[] = [
   {
-    label: "About UAP",
-    href: "#about",
+    label: "About Us",
+    href: "/about",
     children: [
-      "Overview & History",
-      "Board of Trustees",
-      "Vice Chancellor's Message",
-      "Academic Council & Syndicate",
-      "Campus & Facilities",
+      { label: "UAP Profile", href: "/about" },
+      { label: "Authorities", href: "/authorities" },
     ],
   },
   {
     label: "Academics",
-    href: "#academics",
+    href: "/programs",
     children: [
-      "School of Engineering",
-      "School of Business",
-      "School of Law",
-      "School of Architecture & Design",
-      "School of Pharmacy",
-      "Academic Calendar",
+      { label: "Academic Programs", href: "/programs" },
+      { label: "Schools & Departments", href: "/schools" },
+      { label: "Academic Calendar", href: "/#news" },
     ],
   },
   {
     label: "Admissions",
-    href: "#admissions",
+    href: "/admissions",
     children: [
-      "Undergraduate Admission",
-      "Postgraduate Admission",
-      "Tuition Fees & Cost Estimator",
-      "Merit Scholarships & Waivers",
-      "International Students",
+      { label: "Admissions & How to Apply", href: "/admissions" },
+      { label: "Admission Requirements", href: "/admissions#requirements" },
+      { label: "Tuition Fees & Deadlines", href: "/admissions#fees" },
+      { label: "Scholarships & Financial Aid", href: "/scholarships" },
+      { label: "Admission Notices", href: "/admissions#notices" },
     ],
   },
   {
     label: "Research",
-    href: "#research",
+    href: "/research",
     children: [
-      "Research Centers & Labs",
-      "Faculty Publications",
-      "Institutional Quality Assurance Cell (IQAC)",
-      "Conferences & Seminars",
+      { label: "Research & Innovation", href: "/research" },
+      { label: "News & Events", href: "/news" },
     ],
   },
   {
     label: "Campus Life",
-    href: "#campus",
+    href: "/student-life",
     children: [
-      "Directorate of Students' Welfare (DSW)",
-      "Student Clubs & Societies",
-      "Sports & Recreation",
-      "Library & Digital Resources",
+      { label: "Student Life", href: "/student-life" },
+      { label: "News & Events", href: "/news" },
     ],
   },
-  { label: "Notice Board", href: "#notices" },
+  { label: "Notice Board", href: "/notices" },
 ];
 
 const notices = [
@@ -76,6 +77,25 @@ const notices = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHiddenOnBottomSection, setIsHiddenOnBottomSection] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 86);
+      const bottomTarget =
+        document.getElementById("admissions") || document.querySelector("footer");
+      if (bottomTarget) {
+        const rect = bottomTarget.getBoundingClientRect();
+        setIsHiddenOnBottomSection(rect.top <= 120);
+      } else {
+        setIsHiddenOnBottomSection(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="w-full relative z-50">
@@ -182,10 +202,31 @@ export default function Navbar() {
       </div>
 
       {/* 3. FLOATING CAPSULE NAVIGATION BAR 
-          "after scrolling down, the 3rd header will stick to the top with 20px space above."
+          "scrolling down fixes the rounded header with a little space above. and it will have a background blur (not a sharp edge)"
       */}
-      <div className="sticky top-[20px] z-50 pt-2 pb-1 transition-all">
-        <div className="site-container">
+      {isScrolled && <div className="h-[68px]" aria-hidden="true" />}
+      <div
+        className={
+          isScrolled
+            ? `fixed top-0 inset-x-0 z-50 pt-4 pb-6 transition-all duration-300 ${
+                isHiddenOnBottomSection
+                  ? "opacity-0 -translate-y-6 pointer-events-none"
+                  : "opacity-100 translate-y-0"
+              }`
+            : "relative z-50 pt-2 pb-1 transition-all duration-300"
+        }
+      >
+        {isScrolled && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 backdrop-blur-md bg-[#F1F5FA]/75"
+            style={{
+              maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+            }}
+          />
+        )}
+        <div className="site-container relative z-10">
           <nav className="w-full rounded-full bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(10,30,58,0.12)] border border-slate-200/90 px-4 md:px-6 py-2 flex items-center justify-between transition-all">
             {/* LOGO: Crest + Bold Typography */}
             <Link href="/" className="flex items-center gap-2.5 group no-underline shrink-0">
@@ -234,19 +275,22 @@ export default function Navbar() {
                     )}
                   </Link>
 
-                  {/* Dropdown Menu */}
+                  {/* Dropdown Menu with seamless hover bridge */}
                   {item.children && openDropdown === item.label && (
-                    <div className="absolute top-full left-0 mt-2 w-64 rounded-2xl bg-white shadow-[0_16px_40px_rgba(10,30,58,0.15)] border border-slate-100 p-2 z-50 animate-fade-in">
-                      <div className="py-1">
-                        {item.children.map((subItem) => (
-                          <Link
-                            key={subItem}
-                            href="#"
-                            className="block px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#02428D] hover:bg-slate-50 transition-colors no-underline"
-                          >
-                            {subItem}
-                          </Link>
-                        ))}
+                    <div className="absolute top-full left-0 pt-1.5 z-50">
+                      <div className="w-64 rounded-2xl bg-white shadow-[0_16px_40px_rgba(10,30,58,0.15)] border border-slate-100 p-2 animate-fade-in">
+                        <div className="py-1">
+                          {item.children.map((subItem) => (
+                            <Link
+                              key={subItem.label}
+                              href={subItem.href}
+                              className="block px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#02428D] hover:bg-slate-50 transition-colors no-underline"
+                              onClick={() => setOpenDropdown(null)}
+                            >
+                              {subItem.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
@@ -256,18 +300,18 @@ export default function Navbar() {
 
             {/* RIGHT ACTION: Pill CTA Button */}
             <div className="flex items-center gap-3">
-              <Link
-                href="#admissions"
+              <a
+                href="mailto:info@uap-bd.edu"
                 className="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-white px-5 md:px-6 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 no-underline"
                 style={{
                   background: `linear-gradient(135deg, ${PRIMARY_BLUE} 0%, #0056b3 100%)`,
                 }}
               >
-                <span>Apply Online</span>
+                <span>Contact</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </Link>
+              </a>
 
               {/* Mobile menu toggle */}
               <button
@@ -304,12 +348,12 @@ export default function Navbar() {
                     <div className="pl-4 pb-2 space-y-1">
                       {item.children.map((child) => (
                         <Link
-                          key={child}
-                          href="#"
+                          key={child.label}
+                          href={child.href}
                           className="block px-3 py-1.5 text-xs text-slate-600 rounded-lg hover:bg-slate-50 no-underline font-medium"
                           onClick={() => setMobileMenuOpen(false)}
                         >
-                          {child}
+                          {child.label}
                         </Link>
                       ))}
                     </div>
@@ -317,14 +361,14 @@ export default function Navbar() {
                 </div>
               ))}
               <div className="pt-2">
-                <Link
-                  href="#admissions"
+                <a
+                  href="mailto:info@uap-bd.edu"
                   className="block text-center text-sm font-bold text-white py-3 rounded-full no-underline shadow-md"
                   style={{ background: ACCENT_MAGENTA }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Apply for Admission 2026 →
-                </Link>
+                  Contact Us →
+                </a>
               </div>
             </div>
           )}
