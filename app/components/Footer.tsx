@@ -208,9 +208,9 @@ export default function Footer() {
             <Link href="/admissions" className="text-slate-400 hover:text-white transition-colors no-underline">
               Admissions
             </Link>
-            <a href="mailto:info@uap-bd.edu" className="text-slate-400 hover:text-white transition-colors no-underline">
+            <Link href="/contact" className="text-slate-400 hover:text-white transition-colors no-underline">
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </div>

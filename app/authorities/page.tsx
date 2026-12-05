@@ -629,7 +629,7 @@ export default function AuthoritiesPage() {
                     className={groupIdx === 0 ? "pb-3" : "pt-3.5 pb-3 last:pb-1"}
                   >
                     <div className="px-3 mb-1.5 flex items-center gap-2">
-                      <span className="w-1 h-3 rounded-full bg-[#BC2087]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#BC2087] shrink-0" />
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
                         {group.groupTitle}
                       </span>

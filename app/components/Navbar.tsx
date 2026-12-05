@@ -300,8 +300,8 @@ export default function Navbar() {
 
             {/* RIGHT ACTION: Pill CTA Button */}
             <div className="flex items-center gap-3">
-              <a
-                href="mailto:info@uap-bd.edu"
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-white px-5 md:px-6 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 no-underline"
                 style={{
                   background: `linear-gradient(135deg, ${PRIMARY_BLUE} 0%, #0056b3 100%)`,
@@ -311,7 +311,7 @@ export default function Navbar() {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </a>
+              </Link>
 
               {/* Mobile menu toggle */}
               <button
@@ -361,14 +361,14 @@ export default function Navbar() {
                 </div>
               ))}
               <div className="pt-2">
-                <a
-                  href="mailto:info@uap-bd.edu"
+                <Link
+                  href="/contact"
                   className="block text-center text-sm font-bold text-white py-3 rounded-full no-underline shadow-md"
                   style={{ background: ACCENT_MAGENTA }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Contact Us →
-                </a>
+                </Link>
               </div>
             </div>
           )}
