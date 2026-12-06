@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { CONTACT_SUBMISSIONS_STORAGE_KEY, type ContactSubmission } from "../contact-submissions";
 import {
   initialNotices,
   initialNews,
@@ -31,6 +32,7 @@ type NavKey =
   | "resources"
   | "media"
   | "users"
+  | "inquiries"
   | "settings";
 
 const navItems: { key: NavKey; label: string; icon: React.ReactNode }[] = [
@@ -108,6 +110,15 @@ const navItems: { key: NavKey; label: string; icon: React.ReactNode }[] = [
     ),
   },
   {
+    key: "inquiries",
+    label: "Contact Inquiries",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l8.1 5.4a1.6 1.6 0 001.8 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
+  {
     key: "settings",
     label: "Settings",
     icon: (
@@ -154,6 +165,21 @@ export default function AdminDashboardPage() {
   const [media, setMedia] = useState<AdminMedia[]>(initialMedia);
   const [users, setUsers] = useState<AdminUser[]>(initialUsers);
   const [activities, setActivities] = useState<ActivityLog[]>(initialActivities);
+  const [contactSubmissions, setContactSubmissions] = useState<ContactSubmission[]>([]);
+
+  useEffect(() => {
+    const loadSubmissions = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONTACT_SUBMISSIONS_STORAGE_KEY) || "[]");
+        setContactSubmissions(Array.isArray(saved) ? saved : []);
+      } catch {
+        setContactSubmissions([]);
+      }
+    };
+    loadSubmissions();
+    window.addEventListener("storage", loadSubmissions);
+    return () => window.removeEventListener("storage", loadSubmissions);
+  }, []);
 
   // Search & filter states per module
   const [searchQuery, setSearchQuery] = useState("");
@@ -569,6 +595,11 @@ export default function AdminDashboardPage() {
       (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) &&
       (categoryFilter === "All" || u.role === categoryFilter)
   );
+  const filteredContactSubmissions = contactSubmissions.filter((submission) => {
+    const q = searchQuery.trim().toLowerCase();
+    return !q || [submission.fullName, submission.email, submission.phone, submission.inquiryType, submission.message]
+      .some((value) => value.toLowerCase().includes(q));
+  });
 
   const currentNavLabel = navItems.find((i) => i.key === activeNav)?.label || "Dashboard";
 
@@ -1035,14 +1066,62 @@ export default function AdminDashboardPage() {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => openCreateModal()}
-                className="px-5 py-2 rounded-full text-xs font-bold text-white bg-[#02428D] hover:bg-[#BC2087] transition-colors shrink-0 cursor-pointer"
-              >
-                + Add New
-              </button>
+              {activeNav !== "inquiries" && (
+                <button
+                  type="button"
+                  onClick={() => openCreateModal()}
+                  className="px-5 py-2 rounded-full text-xs font-bold text-white bg-[#02428D] hover:bg-[#BC2087] transition-colors shrink-0 cursor-pointer"
+                >
+                  + Add New
+                </button>
+              )}
             </div>
+          )}
+
+          {activeNav === "inquiries" && (
+            <section aria-labelledby="contact-inquiries-title" className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 id="contact-inquiries-title" className="text-lg font-extrabold text-[#0A1E3A] font-heading">Contact Inquiries</h2>
+                  <p className="mt-1 text-xs text-slate-500">Messages submitted through the public Contact Us form on this browser.</p>
+                </div>
+                <span className="rounded-full bg-[#EBF3FC] px-3 py-1 text-xs font-bold text-[#02428D]">{contactSubmissions.length} {contactSubmissions.length === 1 ? "submission" : "submissions"}</span>
+              </div>
+              {filteredContactSubmissions.length === 0 ? (
+                <div className="rounded-3xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-xs">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF3FC] text-[#02428D]"><svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l8.1 5.4a1.6 1.6 0 001.8 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></span>
+                  <h3 className="mt-4 text-sm font-bold text-[#0A1E3A]">{searchQuery ? "No matching inquiries" : "No contact inquiries yet"}</h3>
+                  <p className="mt-1 text-xs text-slate-500">{searchQuery ? "Try another search term." : "Submissions will appear here after someone sends the Contact Us form."}</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {filteredContactSubmissions.map((submission) => (
+                    <article key={submission.id} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="text-sm font-extrabold text-[#0A1E3A]">{submission.fullName}</h3>
+                            <span className="rounded-full bg-[#FCEEF7] px-2.5 py-1 text-[10px] font-bold text-[#BC2087]">{submission.inquiryType}</span>
+                          </div>
+                          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+                            <a className="font-semibold text-[#02428D] hover:text-[#BC2087]" href={`mailto:${submission.email}`}>{submission.email}</a>
+                            {submission.phone && <a className="hover:text-[#02428D]" href={`tel:${submission.phone.replace(/[^+\d]/g, "")}`}>{submission.phone}</a>}
+                          </div>
+                        </div>
+                        <time className="shrink-0 text-[11px] font-medium text-slate-400" dateTime={submission.submittedAt}>{new Date(submission.submittedAt).toLocaleString()}</time>
+                      </div>
+                      <p className="mt-4 whitespace-pre-wrap break-words rounded-xl bg-[#F8FAFC] p-4 text-xs leading-relaxed text-slate-700">{submission.message}</p>
+                      {submission.attachment && (
+                        <a href={submission.attachment.dataUrl} download={submission.attachment.name} className="mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-[#02428D] no-underline transition hover:border-[#02428D] hover:bg-[#EBF3FC]">
+                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M7 10l5 5 5-5m-5 5V3" /></svg>
+                          {submission.attachment.name} · {(submission.attachment.size / 1024).toFixed(0)} KB
+                        </a>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
           )}
 
           {/* 3. NOTICE MANAGEMENT TABLE */}

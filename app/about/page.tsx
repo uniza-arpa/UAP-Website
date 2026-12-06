@@ -44,22 +44,35 @@ const campusHighlights = [
 export default function AboutPage() {
   return (
     <div className="relative flex flex-col min-h-screen bg-white">
-      {/* Subtle, light, washed-out panoramic campus image extending from very top behind Navbar */}
+      {/* Subtle campus tour video extending from very top behind Navbar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[310px] sm:h-[350px] md:h-[390px] z-0 overflow-hidden bg-white"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[640px] sm:h-[680px] md:h-[720px] z-0 overflow-hidden bg-white"
       >
-        <img
-          src="/uap-campus-exterior.jpg"
-          alt=""
-          className="w-full h-full object-cover object-center opacity-30"
-        />
-        {/* Soft white wash + gradual bottom fade into white content area */}
-        <div
-          className="absolute inset-0"
+        <video
+          aria-hidden="true"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/uap-campus-exterior.jpg"
+          className="absolute inset-0 z-0 block h-full w-full object-cover object-center opacity-70"
           style={{
-            background:
-              "linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.45) 55%, #FFFFFF 100%)",
+            maskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+          }}
+        >
+          <source
+            src="/University%20of%20Asia%20Pacific%20Campus%20Tour%20_%20UAP%20Campus%20Life%20_%20Dhaka%20University%20Campus%20Vlog%202025.mp4"
+            type="video/mp4"
+          />
+        </video>
+        {/* Full-width heading background fading from clear video to white */}
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background: "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 48%, #FFFFFF 100%)",
           }}
         />
       </div>
@@ -68,7 +81,7 @@ export default function AboutPage() {
 
       <main className="flex-1 relative z-10">
         {/* 1. CLEAN HEADING STRIP BELOW BLENDED HERO IMAGE */}
-        <section className="w-full pt-28 sm:pt-36 md:pt-44 pb-6 sm:pb-8">
+        <section className="w-full pt-32 sm:pt-40 md:pt-48 pb-6 sm:pb-8">
           <div className="site-container">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3">
               <Link href="/" className="hover:text-[#02428D] transition-colors no-underline">

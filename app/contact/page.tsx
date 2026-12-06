@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ContactForm from "../components/ContactForm";
 
 interface DepartmentContact {
   id: string;
@@ -217,6 +218,8 @@ export default function ContactPage() {
             </p>
           </div>
         </section>
+
+        <ContactForm />
 
         {/* 2. TWO-COLUMN CONTENT: Left Sidebar (Main Campus + Key Offices) & Right Accordions */}
         <section>
