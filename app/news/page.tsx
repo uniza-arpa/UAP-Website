@@ -1,12 +1,11 @@
+"use client";
+
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-export const metadata = {
-  title: "News & Events | University of Asia Pacific (UAP)",
-  description:
-    "Latest campus news, achievements, conferences, and events at University of Asia Pacific.",
-};
+const ITEMS_PER_PAGE = 15; // 5 rows × 3 columns on desktop
 
 const allNews = [
   {
@@ -44,9 +43,108 @@ const allNews = [
     title: "UAP PHARMACY RESEARCHERS PUBLISH GROUNDBREAKING STUDY IN INTERNATIONAL JOURNAL OF PHARMACEUTICS",
     category: "Research",
   },
+  {
+    id: 6,
+    date: "22 October 2026",
+    image: "/uap-hero-convocation-2025.jpg",
+    title: "11TH CONVOCATION 2025 CELEBRATES GRADUATING SCHOLARS AND ACADEMIC EXCELLENCE AT UAP",
+    category: "Convocation",
+  },
+  {
+    id: 7,
+    date: "18 October 2026",
+    image: "/uap-hero-icpc-scholarship.jpg",
+    title: "ICPC-JAMILUR REZA CHOUDHURY SCHOLARSHIP AWARD CEREMONY HONORS TOP PROGRAMMERS",
+    category: "Scholarships",
+  },
+  {
+    id: 8,
+    date: "12 October 2026",
+    image: "/uap-hero-international-conference.jpg",
+    title: "UAP, DU, AND OTH AMBERG-WEIDEN JOINTLY HOST INTERNATIONAL CONFERENCE ON BUSINESS AND TECHNOLOGY",
+    category: "Global Conference",
+  },
+  {
+    id: 9,
+    date: "05 October 2026",
+    image: "/uap-hero-bengali-new-year.jpg",
+    title: "CELEBRATING BENGALI NEW YEAR AT UAP WITH CULTURAL PERFORMANCES AND CAMPUS FESTIVITIES",
+    category: "Campus Culture",
+  },
+  {
+    id: 10,
+    date: "29 September 2026",
+    image: "/uap-campus-atrium.jpg",
+    title: "UAP HOSTS NATIONAL INTER-UNIVERSITY ARCHITECTURE DESIGN EXHIBITION AT PERMANENT CAMPUS",
+    category: "Architecture",
+  },
+  {
+    id: 11,
+    date: "21 September 2026",
+    image: "/uap-convocation.jpg",
+    title: "UAP ALUMNI NETWORK LAUNCHES GLOBAL MENTORSHIP PROGRAM FOR GRADUATING STUDENTS",
+    category: "Alumni",
+  },
+  {
+    id: 12,
+    date: "15 September 2026",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=80",
+    title: "DEPARTMENT OF CSE ORGANIZES 24-HOUR NATIONAL HACKATHON ON SMART CITIES AND FINTECH",
+    category: "Tech & Innovation",
+  },
+  {
+    id: 13,
+    date: "08 September 2026",
+    image: "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=80",
+    title: "UAP ACHIEVES #681–700 POSITION IN QS ASIA UNIVERSITY RANKINGS 2025",
+    category: "Rankings",
+  },
+  {
+    id: 14,
+    date: "02 September 2026",
+    image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=700&q=80",
+    title: "16 UAP STUDENTS SELECTED AS INTERNATIONAL DELEGATES AT HOSPITALITY EXPO",
+    category: "Student Success",
+  },
+  {
+    id: 15,
+    date: "25 August 2026",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80",
+    title: "UAP SCHOOL OF BUSINESS TEAM SECURES RUNNER-UP AT NATIONAL BUSINESS PLAN COMPETITION",
+    category: "Business",
+  },
+  {
+    id: 16,
+    date: "18 August 2026",
+    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=700&q=80",
+    title: "DIRECTORATE OF STUDENTS' WELFARE (DSW) HOSTS TEDxUNIVERSITYOFASIAPACIFIC",
+    category: "DSW Event",
+  },
+  {
+    id: 17,
+    date: "10 August 2026",
+    image: "https://images.unsplash.com/photo-1519766304817-4f37bda74a29?w=700&q=80",
+    title: "UAP INTER-DEPARTMENT FOOTBALL TOURNAMENT CONCLUDES WITH THRILLING FINALE",
+    category: "Sports & Athletics",
+  },
+  {
+    id: 18,
+    date: "03 August 2026",
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=80",
+    title: "UAP AWARDS MERIT SCHOLARSHIPS AND TUITION WAIVERS TO TOP PERFORMING SCHOLARS",
+    category: "Scholarships",
+  },
 ];
 
 export default function NewsPage() {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.max(1, Math.ceil(allNews.length / ITEMS_PER_PAGE));
+  const paginatedNews = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return allNews.slice(start, start + ITEMS_PER_PAGE);
+  }, [currentPage]);
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F1F5FA]">
       <Navbar />
@@ -75,7 +173,7 @@ export default function NewsPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allNews.map((news) => (
+            {paginatedNews.map((news) => (
               <div
                 key={news.id}
                 className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group"
@@ -104,6 +202,49 @@ export default function NewsPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Pagination Bar */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs font-medium text-slate-500">
+              Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
+              {Math.min(currentPage * ITEMS_PER_PAGE, allNews.length)} of {allNews.length} stories
+            </span>
+
+            {totalPages > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className="px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#02428D] hover:text-[#02428D] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                >
+                  ← Prev
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-9 h-9 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                      currentPage === page
+                        ? "bg-[#0A1E3A] text-white shadow-xs"
+                        : "bg-white border border-slate-200 text-slate-600 hover:border-[#02428D] hover:text-[#02428D]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#02428D] hover:text-[#02428D] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                >
+                  Next →
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </main>
