@@ -31,37 +31,9 @@ const navItems: NavItem[] = [
     href: "/programs",
     children: [
       { label: "Academic Programs", href: "/programs" },
-      { label: "Schools & Departments", href: "/schools" },
-      { label: "Academic Calendar", href: "/#news" },
     ],
   },
-  {
-    label: "Admissions",
-    href: "/admissions",
-    children: [
-      { label: "Admissions & How to Apply", href: "/admissions" },
-      { label: "Admission Requirements", href: "/admissions#requirements" },
-      { label: "Tuition Fees & Deadlines", href: "/admissions#fees" },
-      { label: "Scholarships & Financial Aid", href: "/scholarships" },
-      { label: "Admission Notices", href: "/admissions#notices" },
-    ],
-  },
-  {
-    label: "Research",
-    href: "/research",
-    children: [
-      { label: "Research & Innovation", href: "/research" },
-      { label: "News & Events", href: "/news" },
-    ],
-  },
-  {
-    label: "Campus Life",
-    href: "/student-life",
-    children: [
-      { label: "Student Life", href: "/student-life" },
-      { label: "News & Events", href: "/news" },
-    ],
-  },
+  { label: "News & Events", href: "/news" },
   { label: "Notice Board", href: "/notices" },
 ];
 
